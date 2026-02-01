@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffccd5, #fff0f5);
+  font-family: "Comic Sans MS", "Poppins", sans-serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.card {
+  background: white;
+  border-radius: 30px;
+  padding: 25px 20px 35px;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 2;
+}
+
+/* Cute owl */
+.owl {
+  width: 170px;
+  height: 170px;
+  background: #a47148;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  position: relative;
+}
+
+.eye {
+  width: 48px;
+  height: 48px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 45px;
+  overflow: hidden;
+}
+.eye.left { left: 32px; }
+.eye.right { right: 32px; }
+
+.pupil {
+  width: 18px;
+  height: 18px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+.lid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #a47148;
+  animation: blink 4s infinite;
+}
+@keyframes blink {
+  0%, 94%, 100% { height: 0; }
+  96% { height: 100%; }
+}
+
+.beak {
+  position: absolute;
+  top: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 22px solid #f4a261;
+}
+
+h2 { color: #e63946; margin: 10px 0 5px; }
+p { color: #555; font-size: 15px; }
+
+.big-heart {
+  font-size: 48px;
+  margin: 10px 0;
+}
+
+.buttons {
+  position: relative;
+  height: 55px;
+}
+
+button {
+  border: none;
+  border-radius: 22px;
+  padding: 10px 24px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#yesBtn { background: #e63946; color: white; }
+#noBtn { background: #ccc; position: absolute; left: 190px; }
+
+.tap-note {
+  font-size: 12px;
+  color: #999;
+  margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio id="music" loop>
+  <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/A_Love_Like_Pi/A_Love_Like_Pi_-_03_-_A_Drop_in_the_Ocean.mp3">
+</audio>
+
+<div class="card" onclick="playMusic()">
+
+  <div class="owl">
+    <div class="eye left"><div class="pupil"></div><div class="lid"></div></div>
+    <div class="eye right"><div class="pupil"></div><div class="lid"></div></div>
+    <div class="beak"></div>
+  </div>
+
+  <h2>Olgah Ngangarisa Omwansu 💖</h2>
+
+  <p>
+    In a world full of noise,  
+    my heart learned your silence.  
+    In every crowd,  
+    it still found you.
+  </p>
+
+  <div class="big-heart">❤️</div>
+
+  <p>
+    Will you be my Valentine  
+    and let this little owl  
+    love you endlessly? 🦉💕
+  </p>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div class="tap-note">Tap anywhere if music doesn’t start 🎵</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("music");
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+  const card = document.querySelector(".card");
+  const maxX = card.clientWidth - noBtn.offsetWidth;
+  noBtn.style.left = Math.random() * maxX + "px";
+}
+
+function playMusic() {
+  music.play().catch(()=>{});
+}
+
+function yesClicked() {
+  document.body.innerHTML = `
+  <div style="
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#ffccd5,#fff0f5);
+    font-family:'Comic Sans MS','Poppins',sans-serif;
+  ">
+    <div>
+      <h1 style="color:#e63946;">🦉❤️ SHE SAID YES ❤️🦉</h1>
+      <p style="font-size:18px;color:#444;">
+        I didn’t choose you because it was easy.  
+        I chose you because my heart refuses  
+        to imagine a future without you.
+      </p>
+      <div style="font-size:50px;">❤️❤️❤️</div>
+    </div>
+  </div>`;
+}
+
+/* Floating hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (16 + Math.random()*24) + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
